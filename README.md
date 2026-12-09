@@ -1,6 +1,6 @@
 # cnpg-pgbouncer-switchover-lab
 
-Companion lab for the Medium post **(link added after publishing)**.
+Companion lab for the Medium post **[PgBouncer Doubled My Postgres Switchover. One Setting Fixed That, and One Role Made the Pause Procedure Work](https://medium.com/@sjksingh/pgbouncer-doubled-my-postgres-switchover-4ce0a935bee0)**.
 
 The question: *does a CloudNativePG `Pooler` (PgBouncer) hide a switchover or failover from your apps?*
 This lab answers it by switching over and killing the primary while 8 writers commit, and counting every commit.
