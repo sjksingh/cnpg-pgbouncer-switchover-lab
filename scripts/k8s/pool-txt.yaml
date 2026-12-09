@@ -1,0 +1,22 @@
+# Same as pool-tx, with ONE change: server_login_retry=1 (default 15).
+apiVersion: postgresql.cnpg.io/v1
+kind: Pooler
+metadata: {name: pool-txt, namespace: pg-maz-lab, labels: {purpose: pooling-lab}}
+spec:
+  cluster: {name: lab-b}
+  instances: 2
+  type: rw
+  pgbouncer:
+    poolMode: transaction
+    parameters: {server_login_retry: "1"}   # the ONE change vs pool-tx (default 15 s)
+  template:
+    metadata: {labels: {purpose: pooling-lab}}
+    spec:
+      containers: []
+      # general-purpose nodes only (the faults never touch them); one pooler pod per zone
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms: [{matchExpressions: [{key: lab, operator: DoesNotExist}]}]
+      topologySpreadConstraints:
+      - {maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: DoNotSchedule, labelSelector: {matchLabels: {cnpg.io/poolerName: pool-txt}}}

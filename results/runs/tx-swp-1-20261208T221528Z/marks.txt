@@ -1,0 +1,6 @@
+1796768221.386 EVENT pooler paused
+1796768222.443 switchover lab-b-2 -> lab-b-1 issued
+1796768225.982 currentPrimary=lab-b-1
+1796768226.864 pooler resumed
+1796768228.752 currentPrimary changed to lab-b-1
+1796768372.934 cluster healthy

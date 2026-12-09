@@ -1,0 +1,3 @@
+1796769207.459 EVENT force-delete lab-b-1
+1796769228.784 currentPrimary changed to lab-b-2
+1796769411.752 cluster healthy

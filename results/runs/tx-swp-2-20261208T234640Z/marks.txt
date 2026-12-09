@@ -1,0 +1,7 @@
+1796773697.714 EVENT pooler paused
+1796773698.542 switchover lab-b-2 -> lab-b-1 issued
+1796773702.418 currentPrimary=lab-b-1
+1796773703.298 -rw writable
+1796773704.088 pooler resumed
+1796773705.901 currentPrimary changed to lab-b-1
+1796773850.014 cluster healthy

@@ -1,0 +1,3 @@
+1796767922.551 EVENT switchover lab-b-1 -> lab-b-2
+1796767927.268 currentPrimary changed to lab-b-2
+1796768073.565 cluster healthy

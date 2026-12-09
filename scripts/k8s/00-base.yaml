@@ -1,0 +1,26 @@
+# Namespace + StorageClasses for the multi-AZ EBS vs CNPG lab (sandbox cluster).
+apiVersion: v1
+kind: Namespace
+metadata: {name: pg-maz-lab, labels: {purpose: multiaz-ebs-lab}}
+---
+# Single-AZ gp3 (setups Z and B). 3,000 IOPS / 125 MB/s are the gp3 defaults, stated explicitly.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata: {name: lab-gp3-1az, labels: {purpose: multiaz-ebs-lab}}
+provisioner: ebs.csi.aws.com
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete
+parameters: {type: gp3, iops: "3000", throughput: "125", encrypted: "true", fsType: ext4}
+---
+# Multi-AZ gp3 (setups A and C). allowedTopologies keeps the standby in an AZ that has lab nodes
+# (without it the driver picked us-east-1f by latency: spike finding).
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata: {name: lab-gp3-maz-ab, labels: {purpose: multiaz-ebs-lab}}
+provisioner: ebs.csi.aws.com
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete
+parameters: {type: gp3, iops: "3000", throughput: "125", encrypted: "true", fsType: ext4, configurationType: multi-az-1}
+allowedTopologies:
+- matchLabelExpressions:
+  - {key: topology.kubernetes.io/zone, values: [us-east-1a, us-east-1b]}

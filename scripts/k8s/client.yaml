@@ -1,0 +1,22 @@
+# Ledger client: runs on a general-purpose node (never a lab node), same image as the database.
+apiVersion: v1
+kind: Pod
+metadata: {name: ledger, namespace: pg-maz-lab, labels: {app: ledger}}
+spec:
+  # general-purpose node in us-east-1b (no lab taint); the faults target lab nodes only
+  nodeSelector: {topology.kubernetes.io/zone: us-east-1b}   # any non-lab node
+  terminationGracePeriodSeconds: 2
+  containers:
+  - name: c
+    image: ghcr.io/cloudnative-pg/postgresql:17.5
+    command: ["sleep", "infinity"]
+    env:
+    - {name: PGUSER, value: lab}
+    - {name: PGDATABASE, value: lab}
+    - name: PGPASSWORD
+      valueFrom: {secretKeyRef: {name: lab-app-creds, key: password}}
+    resources: {requests: {cpu: 200m, memory: 1Gi}, limits: {memory: 1Gi}}
+    volumeMounts: [{name: code, mountPath: /lab}, {name: out, mountPath: /out}]
+  volumes:
+  - {name: code, configMap: {name: lab-client-code}}
+  - {name: out, emptyDir: {}}

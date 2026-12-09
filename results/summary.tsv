@@ -1,0 +1,11 @@
+path	event	runs	outage_s_values	outage_s_median	txn_errors_total(failed+in_doubt+connect_fail)	in_doubt_committed	in_doubt_not_committed	acked_lost	acked_total
+direct to -rw	primary killed	2	23.4 / 23.5	23.4	90 / 92	10	4	0	921902
+direct to -rw	switchover	3	8.4 / 8.5 / 8.5	8.5	24 / 24 / 24	17	2	0	1554000
+Pooler, defaults	primary killed	2	30.3 / 30.4	30.3	1162 / 1162	11	4	0	701791
+Pooler, defaults	switchover	3	15.3 / 15.3 / 15.3	15.3	553 / 552 / 570	18	1	0	1299548
+Pooler, defaults	pause + switchover	2	22.1 / 21.5	21.8	587 / 587	0	0	0	843832
+Pooler, defaults	pause + switchover, resumed on status (naive)	2	35.7 / 21.0	28.4	589 / 590	0	0	0	816579
+Pooler, defaults, managed role	pause + switchover	3	9.4 / 9.4 / 9.4	9.4	0 / 0 / 0	0	0	0	1350306
+Pooler, server_login_retry=1	primary killed	2	23.5 / 23.6	23.6	704 / 713	3	6	0	860619
+Pooler, server_login_retry=1	switchover	3	8.5 / 8.5 / 8.5	8.5	76 / 72 / 92	16	3	0	1331993
+Pooler, server_login_retry=1	pause + switchover	1	9.5	9.5	46	0	0	0	441408

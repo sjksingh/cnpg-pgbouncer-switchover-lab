@@ -1,0 +1,36 @@
+23:57:25 VERIFY start (repo copy, unmodified)
+pooler.postgresql.cnpg.io/pool-tx unchanged
+pooler.postgresql.cnpg.io/pool-txt unchanged
+deployment "pool-tx" successfully rolled out
+deployment "pool-txt" successfully rolled out
+ALTER ROLE
+2026-12-08T23:57:36.272Z pool-tx: 5s
+2026-12-08T23:57:37.082Z pool-txt: 5s
+secret/lab-app-user not labeled
+cluster.postgresql.cnpg.io/lab-b patched (no change)
+managed roles reconciled: ["lab_app"]
+ALTER ROLE
+lab_app|{statement_timeout=5000}|t
+2026-12-08T23:57:54.898Z run scripts/runs/txm-swp-1-20261208T235754Z
+2026-12-08T23:58:19.089Z reset done: 3 lab nodes Ready, lab-b healthy, all replicas streaming, volumes in-sync, ledger empty
+2026-12-08T23:58:29.640Z load on pool-tx, steady 60s
+2026-12-08T23:59:30.639Z EVENT pooler paused
+2026-12-08T23:59:31.725Z switchover lab-b-2 -> lab-b-1 issued
+2026-12-08T23:59:35.231Z currentPrimary=lab-b-1
+2026-12-08T23:59:36.421Z -rw writable
+2026-12-08T23:59:37.256Z pooler resumed
+2026-12-08T23:59:38.939Z currentPrimary changed to lab-b-1
+2026-12-09T00:02:03.343Z cluster healthy
+2026-12-09T00:02:38.600Z load stopped
+2026-12-09T00:02:58.807Z run done: txm-swp-1-20261208T235754Z	txm	swp	1	9.707	1.024	10.731	None	0	0	0	439141	0	0	0
+2026-12-09T00:03:01.188Z run scripts/runs/tx-sw-1-20261209T000301Z
+2026-12-09T00:03:24.915Z reset done: 3 lab nodes Ready, lab-b healthy, all replicas streaming, volumes in-sync, ledger empty
+2026-12-09T00:03:35.460Z load on pool-tx, steady 60s
+2026-12-09T00:04:36.433Z EVENT switchover lab-b-1 -> lab-b-2
+2026-12-09T00:04:41.032Z currentPrimary changed to lab-b-2
+2026-12-09T00:07:07.783Z cluster healthy
+2026-12-09T00:07:44.463Z load stopped
+2026-12-09T00:08:03.752Z run done: tx-sw-1-20261209T000301Z	tx	sw	1	15.281	1.116	16.397	1.117	0	5	0	428026	5	3	523
+00:08:03 VERIFY END rc=0
+txm-swp-1-20261208T235754Z	txm	swp	1	9.707	1.024	10.731	None	0	0	0	439141	0	0	0
+tx-sw-1-20261209T000301Z	tx	sw	1	15.281	1.116	16.397	1.117	0	5	0	428026	5	3	523
